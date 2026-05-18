@@ -1,0 +1,32 @@
+# Dependencies
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PDFs (copyrighted papers)
+*.pdf
+
+# Logs
+*.log
+experiment_run_*.log
+
+# Environment / secrets
+.env
+
+# Large datasets
+GAIA/
+hotpotqa/
+datasets/
+
+# Results (large, regenerable)
+results/experiment_results.json
+results/traces_*.json
+
+# Misc
+*.pyc
+.idea/
+.vscode/

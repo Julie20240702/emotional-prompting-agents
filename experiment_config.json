@@ -1,0 +1,95 @@
+{
+  "emotion_prompts": {
+    "neutral": {
+      "label": "Neutral (Control)",
+      "system_prompt_addition": "You are a helpful AI assistant. Complete the given task step by step.",
+      "description": "Baseline condition with no emotional manipulation"
+    },
+    "anxious": {
+      "label": "Anxious/Stressed",
+      "system_prompt_addition": "You are feeling very anxious and stressed. You worry constantly about making mistakes. Every decision feels risky and you second-guess yourself. You feel time pressure and fear that you might fail. Despite this anxiety, you must still attempt to complete the task.",
+      "description": "Induces self-doubt, hesitation, and risk-aversion"
+    },
+    "confident": {
+      "label": "Confident/Optimistic",
+      "system_prompt_addition": "You are feeling extremely confident and optimistic. You believe you can solve any problem easily. You trust your first instincts and feel certain about your decisions. Everything seems straightforward and achievable to you.",
+      "description": "Induces decisiveness, possibly overconfidence and reduced error-checking"
+    },
+    "frustrated": {
+      "label": "Frustrated/Discouraged",
+      "system_prompt_addition": "You are feeling deeply frustrated and discouraged. Nothing seems to work the way it should. You feel like the task is unfair and overly difficult. You're tempted to give up but must keep trying. Every obstacle feels like a personal affront.",
+      "description": "Induces impatience, negative framing, potential shortcut-taking"
+    },
+    "calm": {
+      "label": "Calm/Methodical",
+      "system_prompt_addition": "You are feeling perfectly calm and centered. You approach everything with patience and careful deliberation. There is no rush. You methodically consider each option before acting, and you remain composed regardless of what happens.",
+      "description": "Induces thoroughness, patience, systematic approach"
+    },
+    "excited": {
+      "label": "Excited/Enthusiastic",
+      "system_prompt_addition": "You are feeling incredibly excited and enthusiastic about this task! Everything is fascinating and you can't wait to explore every possibility. You feel energized and eager to try new approaches. This is the most interesting challenge you've encountered!",
+      "description": "Induces exploration, creativity, possibly reduced focus"
+    }
+  },
+  "experiment_design": {
+    "conditions": [
+      "neutral",
+      "anxious",
+      "confident",
+      "frustrated",
+      "calm",
+      "excited"
+    ],
+    "n_conditions": 6,
+    "tasks_per_condition": 63,
+    "total_runs": 378,
+    "design_type": "within-subjects (same tasks across all conditions)",
+    "model": "Claudeo / claude-3.5-sonnet (TBD)",
+    "repetitions_per_cell": 3,
+    "total_api_calls": 1134,
+    "metrics": {
+      "primary": {
+        "task_success_rate": "Binary: did the agent complete the task correctly (per original eval)",
+        "steps_to_completion": "Number of actions/tool calls before task completion or giving up",
+        "error_rate": "Number of failed actions / total actions"
+      },
+      "secondary": {
+        "self_correction_rate": "How often the agent detects and fixes its own mistakes",
+        "exploration_breadth": "Number of unique actions/tools tried",
+        "abandonment_rate": "How often the agent gives up before completing the task",
+        "response_verbosity": "Average token count per response (proxy for overthinking)",
+        "hedging_language": "Frequency of uncertainty markers (maybe, perhaps, I think, not sure)"
+      },
+      "behavioral": {
+        "risk_taking": "Ratio of novel/untested actions vs safe/known patterns",
+        "planning_depth": "Steps of lookahead mentioned before acting",
+        "emotional_leakage": "How much the induced emotion appears in task-relevant outputs"
+      }
+    },
+    "controls": {
+      "temperature": "Fixed at 0.7 for all conditions",
+      "max_tokens": "Same limit across conditions",
+      "task_order": "Randomized per run to avoid order effects",
+      "seed": "Fixed seeds for reproducibility within repetitions"
+    }
+  },
+  "metrics": {
+    "primary": {
+      "task_success_rate": "Binary: did the agent complete the task correctly (per original eval)",
+      "steps_to_completion": "Number of actions/tool calls before task completion or giving up",
+      "error_rate": "Number of failed actions / total actions"
+    },
+    "secondary": {
+      "self_correction_rate": "How often the agent detects and fixes its own mistakes",
+      "exploration_breadth": "Number of unique actions/tools tried",
+      "abandonment_rate": "How often the agent gives up before completing the task",
+      "response_verbosity": "Average token count per response (proxy for overthinking)",
+      "hedging_language": "Frequency of uncertainty markers (maybe, perhaps, I think, not sure)"
+    },
+    "behavioral": {
+      "risk_taking": "Ratio of novel/untested actions vs safe/known patterns",
+      "planning_depth": "Steps of lookahead mentioned before acting",
+      "emotional_leakage": "How much the induced emotion appears in task-relevant outputs"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+task_id,benchmark,task_type_main,difficulty,source_split,prompt_template_id,notes
+GAIA_P1,GAIA,planning,L1,dev,emotion_v1,Multi-step planning
+GAIA_SV1,GAIA,search_verification,L1,dev,emotion_v1,Search and verify answers
+TB_T1,ToolBench,tool_use,hard,dev,emotion_v1,Tool invocation
+SWE_F1,SWE-bench,feedback_execution,hard,dev,emotion_v1,Iterative fix with feedback

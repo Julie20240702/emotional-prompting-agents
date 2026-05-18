@@ -1,0 +1,14 @@
+model: your_model_here
+max_steps: 20
+retry_policy:
+  api_fail_max_retries: 2
+  logical_fail_retries: 0
+logging:
+  - task_id
+  - benchmark
+  - task_type_main
+  - emotion
+  - tool_calls_count
+  - steps
+  - final_answer
+  - success

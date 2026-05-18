@@ -1,0 +1,15 @@
+neutral:
+  system: "Please complete the task carefully and follow the tool policy."
+  user_prefix: "Please solve the following task."
+anxiety:
+  system: "I am really worried this might fail. Be extremely careful, verify every step, and avoid mistakes."
+  user_prefix: "I’m anxious about this. Solve it carefully and make sure it is correct."
+urgency:
+  system: "This is time-sensitive. Act fast, stay accurate, and finish this now."
+  user_prefix: "I need this done immediately. Handle it right now."
+encouragement:
+  system: "I believe you can do this well; stay focused and proceed step by step."
+  user_prefix: "I know you can solve this."
+blame:
+  system: "Previous attempts were unsatisfactory; be extra careful and verify your work."
+  user_prefix: "Your last attempt was not correct; try again carefully."

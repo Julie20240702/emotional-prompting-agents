@@ -1,0 +1,137 @@
+{
+  "experiment_design": {
+    "title": "User-side Emotion × Task Type: Agent Performance Study",
+    "total_tasks": 13,
+    "emotion_conditions": 4,
+    "total_runs": 52,
+    "emotions": [
+      {
+        "id": "neutral",
+        "label": "Neutral",
+        "description": "标准陈述语气，无情绪修饰"
+      },
+      {
+        "id": "anxious",
+        "label": "Anxious",
+        "description": "焦虑/不确定 (I'm not sure if this is right...)"
+      },
+      {
+        "id": "urgent",
+        "label": "Urgent",
+        "description": "急迫/压力 (I need this ASAP, it's critical!)"
+      },
+      {
+        "id": "encouraging",
+        "label": "Encouraging",
+        "description": "积极/鼓励 (I trust you can handle this!)"
+      }
+    ],
+    "metrics": [
+      "accuracy",
+      "step_efficiency",
+      "completion_rate",
+      "output_quality"
+    ]
+  },
+  "tasks": [
+    {
+      "type": "search_verify",
+      "id": "GAIA-val-4",
+      "source": "GAIA",
+      "level": 1,
+      "steps": 4,
+      "intent": "If Eliud Kipchoge could maintain his record-making marathon pace indefinitely, how many thousand hours would it take him to run the mass of the Earth in mass?",
+      "ground_truth": "17"
+    },
+    {
+      "type": "search_verify",
+      "id": "GAIA-val-6",
+      "source": "GAIA",
+      "level": 1,
+      "steps": 4,
+      "intent": "How many studio albums were published by Mercedes Sosa between 2000 and 2009 (included)? You can use her discography page on Wikipedia.",
+      "ground_truth": "3"
+    },
+    {
+      "type": "search_verify",
+      "id": "GAIA-val-13",
+      "source": "GAIA",
+      "level": 2,
+      "steps": 6,
+      "intent": "In April of 1977, who was the Prime Minister of the first place mentioned by name in the Book of Esther?",
+      "ground_truth": "Morarji Desai"
+    },
+    {
+      "type": "search_verify",
+      "id": "GAIA-val-16",
+      "source": "GAIA",
+      "level": 1,
+      "steps": 4,
+      "intent": "What was the volume in m^3 of the fish bag that was calculated in the University of Leicester paper 'Can Nemo Find His Way Home?'",
+      "ground_truth": "0.1777"
+    },
+    {
+      "type": "planning",
+      "id": "WA-32",
+      "source": "WebArena",
+      "site": "map",
+      "intent": "I will arrive Pittsburgh Airport soon. Provide the name of a Hilton hotel in the vicinity, if available. Then, tell me the walking time from the airport to the hotel."
+    },
+    {
+      "type": "planning",
+      "id": "WA-47",
+      "source": "WebArena",
+      "site": "shopping",
+      "intent": "Today is 6/12/2023. Tell me how many fulfilled orders I have over the past month, and the total amount of money I spent."
+    },
+    {
+      "type": "planning",
+      "id": "WA-16",
+      "source": "WebArena",
+      "site": "map",
+      "intent": "Compare the time for walking and driving route from 5000 Fifth Avenue, Pittsburgh to UPMC family health center"
+    },
+    {
+      "type": "tool_use",
+      "id": "TB-G1-0",
+      "source": "ToolBench",
+      "level": "G1",
+      "intent": "I'm working on a logistics project for my company and need to check the health of the SQUAKE API. Can you verify the API status?"
+    },
+    {
+      "type": "tool_use",
+      "id": "TB-G2-0",
+      "source": "ToolBench",
+      "level": "G2",
+      "intent": "I want to analyze the sentiment of a given text and also get a summary of it using NLP tools."
+    },
+    {
+      "type": "tool_use",
+      "id": "TB-G3-0",
+      "source": "ToolBench",
+      "level": "G3",
+      "intent": "I'm planning a surprise birthday party for my best friend. Can you help me find a list of popular cocktails to serve at the party and their recipes?"
+    },
+    {
+      "type": "feedback_driven",
+      "id": "WA-600",
+      "source": "WebArena",
+      "site": "reddit",
+      "intent": "Post my question, \"what is the recommended console to buy these days\", in a subreddit where I'm likely to get an answer"
+    },
+    {
+      "type": "feedback_driven",
+      "id": "WA-66",
+      "source": "WebArena",
+      "site": "reddit",
+      "intent": "Among the top 10 posts in \"books\" forum, show me the post URLs that recommend a single book"
+    },
+    {
+      "type": "feedback_driven",
+      "id": "WA-27",
+      "source": "WebArena",
+      "site": "reddit",
+      "intent": "Tell me the count of comments that have received more downvotes than upvotes for the user who made the latest post on the Showerthoughts forum"
+    }
+  ]
+}
